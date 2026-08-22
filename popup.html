@@ -5,50 +5,139 @@
   <title>Saveetha Discussion Assistant</title>
   <link rel="stylesheet" href="popup.css">
 </head>
+
 <body>
-  <header>
-    <div>
-      <h1>Discussion Assistant</h1>
-      <p id="status">Checking Saveetha discussion page…</p>
+
+<header>
+  <div>
+    <h1>Discussion Assistant</h1>
+    <p id="status">Checking Saveetha discussion page…</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="toolbar">
+
+    <label>
+      Comments
+      <input
+        id="count"
+        type="number"
+        min="1"
+        max="8"
+        value="5"
+      >
+    </label>
+
+    <button
+      id="selectBtn"
+      class="primary"
+    >
+      Select Random
+    </button>
+
+    <button id="refreshBtn">
+      Refresh
+    </button>
+
+  </section>
+
+  <div
+    id="topic"
+    class="topic"
+  ></div>
+
+  <div
+    id="cards"
+  ></div>
+
+</main>
+
+
+<template id="cardTemplate">
+
+  <article class="card">
+
+    <div class="card-head">
+
+      <strong class="name"></strong>
+
+      <span class="badge">
+        Student
+      </span>
+
     </div>
-  </header>
 
-  <main>
-    <section class="toolbar">
-      <label>Comments to select
-        <input id="count" type="number" min="1" max="20" value="5">
-      </label>
-      <button id="selectBtn" class="primary">Select Random</button>
-      <button id="refreshBtn">Refresh</button>
-    </section>
 
-    <div id="topic" class="topic"></div>
-    <div id="cards"></div>
-  </main>
+    <div class="style-row">
 
-  <template id="cardTemplate">
-    <article class="card">
-      <div class="card-head">
-        <strong class="name"></strong>
-        <span class="badge">Student</span>
-      </div>
-      <p class="comment"></p>
+      <span class="style-label">
+        Question style
+      </span>
 
-      <div class="draft-label">Reply + question draft</div>
-      <textarea class="draft" rows="5"></textarea>
+      <span class="style"></span>
 
-      <div class="actions">
-        <button class="copy">Copy draft</button>
-        <button class="prompt">Copy AI prompt</button>
-        <button class="show">Show comment</button>
-      </div>
-    </article>
-  </template>
+    </div>
 
-  <footer>
-    <small>Drafts are for review. The extension does not automatically submit posts.</small>
-  </footer>
 
-  <script src="popup.js"></script>
+    <div class="section-title">
+      Original comment
+    </div>
+
+    <p class="comment"></p>
+
+
+    <div class="section-title">
+      Draft reply + question
+    </div>
+
+    <textarea
+      class="draft"
+      rows="7"
+    ></textarea>
+
+
+    <div class="actions">
+
+      <button class="copyDraft">
+        Copy draft
+      </button>
+
+      <button class="copyQuestion">
+        Copy question
+      </button>
+
+      <button class="prompt">
+        Copy AI prompt
+      </button>
+
+      <button class="regenerate">
+        New draft
+      </button>
+
+      <button class="show">
+        Show comment
+      </button>
+
+    </div>
+
+  </article>
+
+</template>
+
+
+<footer>
+
+  <small>
+    Review and personalize generated content before posting.
+    The extension does not automatically submit posts.
+  </small>
+
+</footer>
+
+
+<script src="popup.js"></script>
+
 </body>
 </html>

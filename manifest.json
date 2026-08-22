@@ -1,18 +1,27 @@
 {
   "manifest_version": 3,
   "name": "Saveetha Discussion Assistant",
-  "version": "1.2.0",
-  "description": "Reads the currently open Saveetha discussion topic and selects student comments for review.",
-  "permissions": ["storage", "scripting"],
-  "host_permissions": ["https://learner.saveetha.in/*"],
+  "version": "1.4.0",
+  "description": "Assists with reviewing Saveetha discussion comments and preparing diverse, comment-specific discussion responses.",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://learner.saveetha.in/*"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Discussion Assistant"
   },
   "content_scripts": [
     {
-      "matches": ["https://learner.saveetha.in/*"],
-      "js": ["content.js"],
+      "matches": [
+        "https://learner.saveetha.in/*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
