@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Saveetha Discussion Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Discussion Assistant</h1>
+      <p id="status">Checking Saveetha discussion page…</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <label>Comments to select
+        <input id="count" type="number" min="1" max="20" value="5">
+      </label>
+      <button id="selectBtn" class="primary">Select Random</button>
+      <button id="refreshBtn">Refresh</button>
+    </section>
+
+    <div id="topic" class="topic"></div>
+    <div id="cards"></div>
+  </main>
+
+  <template id="cardTemplate">
+    <article class="card">
+      <div class="card-head">
+        <strong class="name"></strong>
+        <span class="badge">Student</span>
+      </div>
+      <p class="comment"></p>
+
+      <div class="draft-label">Reply + question draft</div>
+      <textarea class="draft" rows="5"></textarea>
+
+      <div class="actions">
+        <button class="copy">Copy draft</button>
+        <button class="prompt">Copy AI prompt</button>
+        <button class="show">Show comment</button>
+      </div>
+    </article>
+  </template>
+
+  <footer>
+    <small>Drafts are for review. The extension does not automatically submit posts.</small>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
